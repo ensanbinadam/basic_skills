@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>المهارات الأساسية للرياضيات – منصة مهارات تفاعلية</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Tahoma, sans-serif;
+      }
+      .tab-active {
+        background-color: #0f766e;
+        color: #ecfdf5;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-900 text-slate-50">
+    <div
+      id="app-root"
+      class="min-h-screen flex flex-col items-center px-4 py-6"
+    >
+      <main class="w-full max-w-6xl space-y-6">
+        <!-- شاشة ترحيب -->
+        <section id="welcome-section" class="flex items-center justify-center">
+          <div
+            class="w-full max-w-3xl bg-gradient-to-b from-sky-50 to-white rounded-[32px] shadow-xl shadow-sky-900/30 border border-sky-100 px-6 py-8 md:px-10 md:py-10 flex flex-col md:flex-row items-center gap-6"
+          >
+            <div class="flex-shrink-0 order-2 md:order-1">
+              <div class="bg-white rounded-full p-2 shadow-md shadow-sky-200">
+                <img
+                  id="source-logo"
+                  src="https://ensanbinadam.github.io/doc_viewer/logo_m.png"
+                  alt="شعار ملتقى التعليم التفاعلي – Pi+"
+                  class="w-28 h-28 md:w-32 md:h-32 rounded-full object-contain"
+                />
+              </div>
+            </div>
+            <div
+              class="flex-1 space-y-3 text-center md:text-right order-1 md:order-2"
+            >
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-[12px] md:text-xs font-medium"
+              >
+                📘 منصة المهارات الأساسية للرياضيات
+              </span>
+              <h1
+                class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug"
+              >
+                مرحبًا بكِ في عالم<br class="hidden md:block" />
+                المهارات الأساسية للرياضيات
+              </h1>
+              <p class="text-sm md:text-base text-slate-700">
+                مراجعة مهارات الأعداد، الكسور، القياس، الهندسة، الجبر، والإحصاء
+                والتمثيل البياني بطريقة ممتعة ومنظمة في مكان واحد ✨
+              </p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 mt-[2px]">✔</span>
+                  <span>كل المجالات الأساسية في واجهة موحّدة.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 mt-[2px]">✔</span>
+                  <span>أسئلة تولَّد تلقائيًا مع تغذية راجعة فورية.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 mt-[2px]">✔</span>
+                  <span
+                    >تمثيل بياني مرئي: أعمدة، قطاع دائري، خطوط، ونقاط (X).</span
+                  >
+                </li>
+              </ul>
+              <div class="mt-4">
+                <button
+                  id="enter-btn"
+                  class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-semibold bg-sky-500 text-white shadow-lg shadow-sky-300 hover:bg-sky-400 active:scale-95 transition-transform"
+                >
+                  🚀 انطلقي الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- المنصة -->
+        <section id="main-app" class="space-y-4 hidden">
+          <div
+            class="flex items-center justify-between mb-4 border-b border-slate-700 pb-2"
+          >
+            <div class="flex items-center gap-3">
+              <img
+                id="target-logo"
+                src=""
+                alt="شعار المنصة"
+                class="w-12 h-12 rounded-full bg-white p-1 shadow-md object-contain"
+              />
+              <h2 class="text-lg font-bold text-emerald-400">
+                المهارات الأساسية لمادة الرياضيات للمرحلة الابتدائية
+              </h2>
+            </div>
+          </div>
+          <section class="mb-2">
+            <div id="domains-tabs" class="flex flex-wrap gap-2"></div>
+          </section>
+
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <aside
+              class="md:col-span-1 rounded-3xl border border-slate-700 bg-slate-900/60 p-4"
+            >
+              <h2
+                id="domain-title"
+                class="text-sm font-semibold text-emerald-300 mb-3"
+              >
+                الأعداد والعمليات
+              </h2>
+              <div id="skills-list"></div>
+            </aside>
+
+            <section
+              class="md:col-span-2 rounded-3xl border border-slate-700 bg-slate-900/80 p-4 md:p-6 flex flex-col gap-4"
+            >
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div
+                  class="rounded-2xl border border-slate-600 bg-slate-950/40 px-3 py-2"
+                >
+                  <div class="text-xs opacity-80 mb-1">عدد الأسئلة</div>
+                  <div
+                    id="stat-total"
+                    class="text-lg font-semibold text-emerald-300"
+                  >
+                    ٠
+                  </div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-600 bg-slate-950/40 px-3 py-2"
+                >
+                  <div class="text-xs opacity-80 mb-1">إجابات صحيحة</div>
+                  <div
+                    id="stat-correct"
+                    class="text-lg font-semibold text-emerald-300"
+                  >
+                    ٠
+                  </div>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-600 bg-slate-950/40 px-3 py-2"
+                >
+                  <div class="text-xs opacity-80 mb-1">نسبة الإتقان</div>
+                  <div
+                    id="stat-percent"
+                    class="text-lg font-semibold text-emerald-300"
+                  >
+                    ٠٪
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl border border-emerald-500/40 bg-slate-950/60 px-4 py-4 flex flex-col gap-3"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-sm font-semibold text-emerald-200">
+                    سؤال تفاعلي
+                  </h2>
+                  <span class="text-[11px] text-emerald-100/80">
+                    غيّري المجال أو المهارة من القائمة الجانبية في أي وقت
+                  </span>
+                </div>
+
+                <div
+                  id="question-text"
+                  class="text-base md:text-lg font-semibold mt-1"
+                >
+                  اختاري مهارة من القائمة لبدء التحدي...
+                </div>
+
+                <p id="hint-text" class="text-xs text-emerald-200/90 hidden">
+                  تلميح يظهر هنا عند الحاجة.
+                </p>
+
+                <div
+                  id="mcq-container"
+                  class="flex flex-wrap gap-2 hidden"
+                ></div>
+
+                <form
+                  id="answer-form"
+                  class="flex flex-col md:flex-row gap-3 items-stretch mt-2"
+                >
+                  <div id="input-container" class="flex-1">
+                    <label for="answer-input" class="sr-only">الإجابة</label>
+                    <input
+                      id="answer-input"
+                      type="text"
+                      class="w-full rounded-2xl border border-emerald-500/40 bg-slate-900 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                      placeholder="اكتبي الإجابة هنا أو اختاري من الخيارات"
+                    />
+                  </div>
+                  <button
+                    id="submit-answer-btn"
+                    type="submit"
+                    class="md:w-40 rounded-2xl px-4 py-2 text-sm font-semibold bg-emerald-600 text-emerald-50 shadow-md shadow-emerald-500/30 hover:bg-emerald-500 active:scale-95 transition-transform"
+                  >
+                    تحقّق من الإجابة ✅
+                  </button>
+                  <span
+                    id="current-correct-answer"
+                    data-correct-answer="null"
+                    class="hidden"
+                  ></span>
+                </form>
+
+                <div class="min-h-[2rem] mt-1">
+                  <p
+                    id="feedback-correct"
+                    class="hidden rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-3 py-2 text-xs text-emerald-100"
+                  >
+                    <span id="feedback-correct-text"
+                      >إجابة صحيحة، أحسنتِ 🎉</span
+                    >
+                  </p>
+                  <p
+                    id="feedback-wrong"
+                    class="hidden rounded-xl border border-rose-400/60 bg-rose-500/15 px-3 py-2 text-xs text-rose-100"
+                  >
+                    <span id="feedback-wrong-text"
+                      >ليست صحيحة، حاولي مرة أخرى 👀</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </section>
+          </section>
+        </section>
+      </main>
+
+      <footer
+        class="mt-6 text-[14px] text-slate-300 text-center border-t border-slate-700 pt-3 max-w-6xl w-full"
+      >
+        <div>برمجة: أ/ فاطمة هزازي</div>
+        <div>
+          <a
+            href="https://t.me/Interact2030"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
+          >
+            برمجة و تصميم/ ملتقى التعليم التفاعلي بملتقى معلمي ومعلمات الرياضيات
+            ـ المملكة العربية السعودية.
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // ===== مساعدات عامة =====
+      function toArabicDigits(input) {
+        const map = "٠١٢٣٤٥٦٧٨٩";
+        return input.toString().replace(/[0-9]/g, (d) => map[d]);
+      }
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      // المجالات والمهارات
+      const domains = [
+        {
+          id: "numbers",
+          name: "الأعداد والعمليات",
+          skills: [
+            {
+              id: "place-value",
+              name: "القيمة المنزلية / منزلة الرقم",
+              desc: "تحديد القيمة المنزلية ومنزلة الرقم.",
+            },
+            {
+              id: "compare-nums",
+              name: "مقارنة الأعداد",
+              desc: "استخدام > ، < ، =.",
+            },
+            {
+              id: "round-nums",
+              name: "تقريب الأعداد",
+              desc: "إلى أقرب عشرة أو مائة.",
+            },
+            {
+              id: "four-ops",
+              name: "العمليات الأربع",
+              desc: "الجمع، الطرح، الضرب، القسمة.",
+            },
+            {
+              id: "frac-compare",
+              name: "مقارنة الكسور",
+              desc: "مقارنة كسور متشابهة المقام.",
+            },
+            {
+              id: "frac-add-sub",
+              name: "جمع وطرح الكسور المتشابهة",
+              desc: "جمع وطرح كسور متشابهة في المقام.",
+            },
+            {
+              id: "frac-simplify",
+              name: "تبسيط الكسور",
+              desc: "كتابة الكسر في أبسط صورة.",
+            },
+          ],
+        },
+        {
+          id: "measurement",
+          name: "القياس",
+          skills: [
+            {
+              id: "length",
+              name: "الطول",
+              desc: "التحويل بين المتر والسنتيمتر والمحيط.",
+            },
+            { id: "time", name: "الوقت", desc: "أسئلة الساعة والدقائق." },
+            {
+              id: "mass",
+              name: "الكتلة",
+              desc: "التحويل بين الكيلوجرام والجرام.",
+            },
+            { id: "volume", name: "الحجم", desc: "حجم متوازي المستطيلات." },
+            {
+              id: "capacity",
+              name: "السعة",
+              desc: "التحويل بين اللتر والملليلتر.",
+            },
+            { id: "area", name: "المساحة", desc: "مساحة المربع والمستطيل." },
+          ],
+        },
+        {
+          id: "geometry",
+          name: "الهندسة",
+          skills: [
+            {
+              id: "shapes",
+              name: "الأشكال الهندسية",
+              desc: "تمييز الأشكال حسب الأضلاع.",
+            },
+            {
+              id: "angles",
+              name: "الزوايا",
+              desc: "حادة، قائمة، منفرجة، متتامتان، متكاملتان، متقابلتان بالرأس.",
+            },
+            {
+              id: "symmetry",
+              name: "التماثل",
+              desc: "عدد محاور التماثل لأشكال مألوفة.",
+            },
+          ],
+        },
+        {
+          id: "algebra",
+          name: "الجبر",
+          skills: [
+            {
+              id: "one-step",
+              name: "معادلات خطوة واحدة",
+              desc: "إيجاد قيمة المجهول.",
+            },
+            { id: "patterns", name: "الأنماط", desc: "إكمال نمط عددي." },
+          ],
+        },
+        {
+          id: "statistics",
+          name: "الإحصاء والتمثيل البياني",
+          skills: [
+            {
+              id: "average",
+              name: "المتوسط الحسابي",
+              desc: "إيجاد المتوسط لثلاثة أعداد.",
+            },
+            {
+              id: "median",
+              name: "الوسيط",
+              desc: "ترتيب البيانات وإيجاد الوسيط.",
+            },
+            { id: "range", name: "المدى", desc: "الفرق بين أكبر وأصغر قيمة." },
+            { id: "mode", name: "المنوال", desc: "القيمة الأكثر تكرارًا." },
+            {
+              id: "bar-graph",
+              name: "التمثيل بالأعمدة",
+              desc: "قراءة بيانات من أعمدة.",
+            },
+            {
+              id: "pie-chart",
+              name: "القطاع الدائري",
+              desc: "قراءة نسب من قطاع دائري.",
+            },
+            {
+              id: "line-graph",
+              name: "التمثيل بالخطوط",
+              desc: "قراءة خط بياني بسيط.",
+            },
+            {
+              id: "scatter",
+              name: "التمثيل بالنقاط (X)",
+              desc: "قراءة مخطط بالنقاط على خط أعداد.",
+            },
+          ],
+        },
+      ];
+
+      // ألوان الرسوم
+      const chartColors = [
+        "#10b981",
+        "#3b82f6",
+        "#f59e0b",
+        "#ef4444",
+        "#8b5cf6",
+        "#ec4899",
+      ];
+
+      // دوال SVG للأعمدة والقطاع والخطوط والنقاط
+      function renderBarGraphSVG(data, title, yLabel) {
+        const width = 320,
+          height = 220;
+        const m = { top: 30, right: 20, bottom: 40, left: 40 };
+        const cw = width - m.left - m.right,
+          ch = height - m.top - m.bottom;
+        const maxV = Math.max(...data.map((d) => d.value));
+        const bw = cw / data.length;
+        let bars = "",
+          labels = "";
+        data.forEach((d, i) => {
+          const bh = (d.value / maxV) * ch;
+          const x = m.left + i * bw + bw * 0.1;
+          const y = m.top + ch - bh;
+          const w = bw * 0.8;
+          const color = chartColors[i % chartColors.length];
+          bars += `<rect x="${x}" y="${y}" width="${w}" height="${bh}" fill="${color}" rx="4"/>`;
+          bars += `<text x="${x + w / 2}" y="${
+            y - 5
+          }" text-anchor="middle" font-size="10" fill="#e5e7eb">${
+            d.value
+          }</text>`;
+          labels += `<text x="${x + w / 2}" y="${
+            height - 12
+          }" text-anchor="middle" font-size="10" fill="#e5e7eb">${
+            d.name
+          }</text>`;
+        });
+        return `<div class="flex flex-col items-center my-3 p-2 bg-slate-800/50 rounded-xl">
+  <h3 class="text-sm font-semibold text-emerald-300 mb-1">${title}</h3>
+  <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+    <line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${
+          height - m.bottom
+        }" stroke="#64748b" stroke-width="2"/>
+    <line x1="${m.left}" y1="${height - m.bottom}" x2="${
+          width - m.right
+        }" y2="${height - m.bottom}" stroke="#64748b" stroke-width="2"/>
+    <text x="${m.left - 6}" y="${
+          m.top - 10
+        }" text-anchor="end" font-size="10" fill="#cbd5e1">${yLabel}</text>
+    ${bars}${labels}
+  </svg></div>`;
+      }
+
+      function renderPieChartSVG(data, title) {
+        const size = 220,
+          center = size / 2,
+          r = 80;
+        const total = data.reduce((s, d) => s + d.value, 0);
+        let start = 0,
+          paths = "",
+          legend = "";
+        data.forEach((d, i) => {
+          const angle = (d.value / total) * 360;
+          const end = start + angle;
+          const x1 = center + r * Math.cos((Math.PI * start) / 180);
+          const y1 = center + r * Math.sin((Math.PI * start) / 180);
+          const x2 = center + r * Math.cos((Math.PI * end) / 180);
+          const y2 = center + r * Math.sin((Math.PI * end) / 180);
+          const large = angle > 180 ? 1 : 0;
+          const color = chartColors[i % chartColors.length];
+          paths += `<path d="M ${center} ${center} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${color}" stroke="#0f172a" stroke-width="2"/>`;
+          legend += `<div class="flex items-center gap-2 text-xs mb-1"><span class="inline-block w-3 h-3 rounded-full" style="background-color:${color};"></span><span>${
+            d.name
+          } (${Math.round((d.value / total) * 100)}٪)</span></div>`;
+          start = end;
+        });
+        return `<div class="flex flex-col md:flex-row items-center justify-center gap-4 my-3 p-3 bg-slate-800/50 rounded-xl">
+  <div class="text-center">
+    <h3 class="text-sm font-semibold text-emerald-300 mb-2">${title}</h3>
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}</svg>
+  </div>
+  <div class="bg-slate-900/60 px-3 py-2 rounded-lg">
+    <h4 class="text-xs font-bold text-slate-200 mb-1">المفتاح:</h4>${legend}
+  </div></div>`;
+      }
+
+      function renderDotPlotSVG(data, title) {
+        const width = 350,
+          height = 200;
+        const m = { top: 40, right: 30, bottom: 40, left: 30 };
+        const cw = width - m.left - m.right;
+        const stepX = cw / (data.length + 1);
+        let els = `<line x1="${m.left}" y1="${height - m.bottom}" x2="${
+          width - m.right
+        }" y2="${height - m.bottom}" stroke="#94a3b8" stroke-width="2" />`;
+        data.forEach((d, i) => {
+          const x = m.left + (i + 1) * stepX;
+          const yBase = height - m.bottom;
+          els += `<text x="${x}" y="${
+            yBase + 20
+          }" text-anchor="middle" font-size="12" fill="#e2e8f0">${
+            d.value
+          }</text>`;
+          for (let k = 0; k < d.count; k++) {
+            const y = yBase - 15 - k * 15;
+            const s = 4;
+            els += `<path d="M ${x - s} ${y - s} L ${x + s} ${y + s} M ${
+              x + s
+            } ${y - s} L ${x - s} ${
+              y + s
+            }" stroke="#10b981" stroke-width="2"/>`;
+          }
+        });
+        return `<div class="flex flex-col items-center my-4 p-2 bg-slate-800/50 rounded-xl">
+  <h3 class="text-sm font-semibold text-emerald-300 mb-2">${title}</h3>
+  <svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}">${els}</svg>
+ </div>`;
+      }
+
+      function renderLineGraphSVG(data, title, yLabel) {
+        const width = 350,
+          height = 220;
+        const m = { top: 30, right: 30, bottom: 40, left: 50 };
+        const cw = width - m.left - m.right,
+          ch = height - m.top - m.bottom;
+        const maxY = Math.max(...data.map((d) => d.value)) * 1.2;
+        const stepX = cw / (data.length - 1);
+        let grid = "",
+          points = "",
+          labels = "";
+        const pts = data.map((d, i) => {
+          const x = m.left + i * stepX;
+          const y = m.top + ch - (d.value / maxY) * ch;
+          return { x, y, val: d.value, label: d.label };
+        });
+        grid += `<line x1="${m.left}" y1="${m.top}" x2="${m.left}" y2="${
+          height - m.bottom
+        }" stroke="#64748b" stroke-width="2"/>`;
+        grid += `<line x1="${m.left}" y1="${height - m.bottom}" x2="${
+          width - m.right
+        }" y2="${height - m.bottom}" stroke="#64748b" stroke-width="2"/>`;
+        const pathD = "M " + pts.map((p) => `${p.x} ${p.y}`).join(" L ");
+        const line = `<path d="${pathD}" fill="none" stroke="#3b82f6" stroke-width="3"/>`;
+        pts.forEach((p) => {
+          points += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>`;
+          labels += `<text x="${p.x}" y="${
+            height - m.bottom + 20
+          }" text-anchor="middle" font-size="10" fill="#cbd5e1">${
+            p.label
+          }</text>`;
+          labels += `<text x="${p.x}" y="${
+            p.y - 10
+          }" text-anchor="middle" font-size="10" fill="#94a3b8">${
+            p.val
+          }</text>`;
+        });
+        return `<div class="flex flex-col items-center my-4 p-2 bg-slate-800/50 rounded-xl">
+  <h3 class="text-sm font-semibold text-emerald-300 mb-2">${title}</h3>
+  <svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}">
+    ${grid}<text x="${m.left - 10}" y="${
+          m.top - 10
+        }" text-anchor="end" font-size="10" fill="#94a3b8">${yLabel}</text>
+    ${line}${points}${labels}
+  </svg></div>`;
+      }
+
+      function renderAngleSVG(angle, type) {
+        const size = 120,
+          center = size / 2,
+          r = 45,
+          rad = (angle * Math.PI) / 180;
+        const x1 = center + r,
+          y1 = center;
+        const x2 = center + r * Math.cos(rad),
+          y2 = center - r * Math.sin(rad);
+        let extra = "";
+        if (type === "قائمة" && angle === 90) {
+          extra = `<rect x="${center + 8}" y="${
+            center - 18
+          }" width="12" height="12" fill="none" stroke="#facc15" stroke-width="2"/>`;
+        }
+        return `<div class="flex justify-center my-3"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+  <line x1="${center}" y1="${center}" x2="${x1}" y2="${y1}" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="${center}" y1="${center}" x2="${x2}" y2="${y2}" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="${center}" cy="${center}" r="4" fill="#ef4444"/>${extra}</svg></div>`;
+      }
+
+      // توليد سؤال حسب المهارة
+      // ===== دالة توليد الأسئلة المحدثة والشاملة =====
+      // ===== دالة توليد الأسئلة المحدثة (الإصدار المحسن 2.0) =====
+      function generateQuestion(skillId) {
+        let qText = "",
+          qSvg = null,
+          qType = "text",
+          qAns = "",
+          qHint = "",
+          qChoices = null;
+
+        // --- دوال مساعدة داخلية ---
+        const r = (min, max) =>
+          Math.floor(Math.random() * (max - min + 1)) + min;
+        const choose = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const toArabic = (num) => toArabicDigits(num); // اختصار للدالة الخارجية
+
+        // دالة لخلط المصفوفة (لجعل الخيارات عشوائية الترتيب)
+        const shuffle = (array) => array.sort(() => Math.random() - 0.5);
+
+        switch (skillId) {
+          // ================== الأعداد والعمليات ==================
+          case "place-value":
+            // توليد عدد أرقامه غير مكررة لمنع الغموض (مثل 4 في 445)
+            let digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            shuffle(digits); // خلط الأرقام
+            const pvLen = r(3, 6); // طول العدد من 3 إلى 6 خانات
+            // نأخذ أول pvLen من الأرقام ونكون العدد
+            const selectedDigits = digits.slice(0, pvLen);
+            const pvNumStr = selectedDigits.join("");
+            const pvNumVal = parseInt(pvNumStr);
+
+            // نختار رقم عشوائي من العدد المولد لنسأل عنه
+            const targetIdx = r(0, pvLen - 1); // الاندكس في المصفوفة (0 هو اليسار/أكبر منزلة في السترنج)
+            const targetDigit = selectedDigits[targetIdx];
+
+            // تحديد المنزلة الفعلية (من اليمين لليسار)
+            // مثال: العدد 543 (len=3). الرقم 5 (idx=0). المنزلة هي المئات (power 2).
+            // Power = len - 1 - idx
+            const power = pvLen - 1 - targetIdx;
+            const placeNames = [
+              "الأحاد",
+              "العشرات",
+              "المئات",
+              "ألوف",
+              "عشرات الألوف",
+              "مئات الألوف",
+            ];
+
+            // نوع السؤال: 0 = ما هي القيمة المنزلية (رقم)؟ ، 1 = في أي منزلة يقع (اسم)؟
+            const qStyle = Math.random() > 0.5 ? "value" : "name";
+
+            if (qStyle === "value") {
+              qText = `ما هي القيمة المنزلية للرقم (${toArabic(
+                targetDigit
+              )}) في العدد ${toArabic(pvNumStr)}؟`;
+              const val = targetDigit * Math.pow(10, power);
+              qAns = val;
+              qType = "mcq";
+              // خيارات مموهة ذكية
+              let wrong1 = targetDigit * Math.pow(10, power + 1); // منزلة أكبر
+              let wrong2 = targetDigit * Math.pow(10, Math.max(0, power - 1)); // منزلة أصغر
+              let wrong3 = targetDigit; // الرقم مجرد
+              qChoices = shuffle([
+                ...new Set([val, wrong1, wrong2, wrong3]),
+              ]).map((x) => x.toString());
+              qHint = "القيمة = الرقم × منزلته (أضف الأصفار على يمينه).";
+            } else {
+              qText = `في العدد ${toArabic(pvNumStr)}، يقع الرقم (${toArabic(
+                targetDigit
+              )}) في منزلة:`;
+              qAns = placeNames[power];
+              qType = "mcq";
+              // نختار أسماء منازل أخرى عشوائية
+              let otherPlaces = placeNames.filter((p) => p !== qAns);
+              shuffle(otherPlaces);
+              qChoices = shuffle([
+                qAns,
+                otherPlaces[0],
+                otherPlaces[1],
+                otherPlaces[2],
+              ]);
+              qHint = "ابدأي العد من اليمين: أحاد، عشرات، مئات...";
+            }
+            break;
+
+          case "compare-nums":
+            const c1 = r(100, 99999),
+              c2 = r(100, 99999);
+            qText = `قارني بين العددين: ${toArabic(c1)}  و  ${toArabic(c2)}`;
+            qAns = c1 > c2 ? ">" : c1 < c2 ? "<" : "=";
+            qType = "mcq";
+            qChoices = [">", "<", "="];
+            qHint = "انظري للمنزلات الأكبر (اليسار) أولاً.";
+            break;
+
+          case "round-nums":
+            const rnBase = r(100, 9999);
+            // تنويع التقريب: عشرة، مائة، أو ألف
+            const rnModes = [10, 100, 1000];
+            const rnType = choose(rnModes.filter((m) => m < rnBase)); // تأكد أن الرقم أكبر من التقريب
+
+            let typeName = "";
+            if (rnType === 10) typeName = "عشرة";
+            else if (rnType === 100) typeName = "مائة";
+            else typeName = "ألف";
+
+            qText = `قربي العدد ${toArabic(rnBase)} إلى أقرب ${typeName}.`;
+            qAns = Math.round(rnBase / rnType) * rnType;
+            qType = "numeric";
+            qHint = `انظري للرقم الذي قبل منزلة الـ${typeName} مباشرة. إذا كان 5 أو أكثر زودي 1.`;
+            break;
+
+          case "four-ops":
+            const ops = ["+", "-", "*", "/"];
+            const op = choose(ops);
+            let o1, o2;
+
+            if (op === "*") {
+              // ضرب: أرقام معقولة (جدول الضرب حتى 12×12 أو ضرب رقمين في رقم)
+              if (Math.random() > 0.5) {
+                o1 = r(2, 12);
+                o2 = r(2, 12);
+              } else {
+                o1 = r(10, 99);
+                o2 = r(2, 9);
+              }
+            } else if (op === "/") {
+              // قسمة: التأكد من عدم وجود باقٍ
+              o2 = r(2, 12);
+              o1 = o2 * r(2, 12);
+            } else {
+              // جمع وطرح
+              o1 = r(20, 999);
+              o2 = r(10, 999);
+              if (op === "-" && o2 > o1) [o1, o2] = [o2, o1];
+            }
+
+            let opSym = op === "*" ? "×" : op === "/" ? "÷" : op;
+            qText = `أوجدي ناتج: ${toArabic(o1)} ${opSym} ${toArabic(o2)}`;
+
+            if (op === "+") qAns = o1 + o2;
+            if (op === "-") qAns = o1 - o2;
+            if (op === "*") qAns = o1 * o2;
+            if (op === "/") qAns = o1 / o2;
+            qType = "numeric";
+            break;
+
+          case "frac-compare":
+            const den = r(3, 12);
+            let n1 = r(1, den - 1),
+              n2 = r(1, den - 1);
+            while (n1 === n2) n2 = r(1, den - 1);
+            qText = `قارني بين الكسرين: ${toArabic(n1)}/${toArabic(
+              den
+            )} و ${toArabic(n2)}/${toArabic(den)}`;
+            qAns = n1 > n2 ? ">" : "<";
+            qType = "mcq";
+            qChoices = [">", "<", "="];
+            qHint = "المقامات متساوية، الأكبر هو صاحب البسط الأكبر.";
+            break;
+
+          case "frac-add-sub":
+            const fDen = r(3, 15);
+            const fOp = Math.random() > 0.5 ? "+" : "-";
+            let fn1 = r(1, fDen - 1),
+              fn2 = r(1, fDen - 1);
+            if (fOp === "-" && fn2 > fn1) [fn1, fn2] = [fn2, fn1]; // ضمان عدم وجود سالب
+
+            qText = `احسبي: ${toArabic(fn1)}/${toArabic(
+              fDen
+            )} ${fOp} ${toArabic(fn2)}/${toArabic(fDen)}`;
+            const fResNum = fOp === "+" ? fn1 + fn2 : fn1 - fn2;
+            qAns = `${fResNum}/${fDen}`;
+            qType = "text";
+            qHint =
+              "المقام لا يتغير، اجمعي/اطرحي البسط فقط. (اكتبي الناتج س/ص)";
+            break;
+
+          case "frac-simplify":
+            // توليد كسر يحتاج تبسيط
+            const sFactor = r(2, 6);
+            const sNumBase = r(1, 5);
+            const sDenBase = r(sNumBase + 1, 8); // لضمان كسر حقيقي
+            const sNum = sNumBase * sFactor;
+            const sDen = sDenBase * sFactor;
+
+            qText = `ضعي الكسر ${toArabic(sNum)}/${toArabic(
+              sDen
+            )} في أبسط صورة.`;
+            // هنا نفترض أن Base هو الأبسط، لنتأكد رياضياً نحسب القاسم المشترك
+            const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+            const div = gcd(sNum, sDen);
+            qAns = `${sNum / div}/${sDen / div}`;
+            qType = "text";
+            qHint = `اقسمي حدي الكسر على ${toArabic(div)}.`;
+            break;
+
+          // ================== القياس ==================
+          case "length":
+            // التنويع بين متر->سم و سم->متر (بسيط) وكم->متر
+            const lRand = Math.random();
+            if (lRand < 0.4) {
+              const val = r(1, 30);
+              qText = `حوّلي ${toArabic(val)} م إلى سم.`;
+              qAns = val * 100;
+            } else if (lRand < 0.7) {
+              const val = r(1, 10);
+              qText = `حوّلي ${toArabic(val)} كم إلى متر.`;
+              qAns = val * 1000;
+            } else {
+              const val = r(1, 9) * 100; // مئات لسهولة القسمة
+              qText = `حوّلي ${toArabic(val)} سم إلى متر.`;
+              qAns = val / 100;
+            }
+            qType = "numeric";
+            break;
+
+          case "time":
+            if (Math.random() > 0.5) {
+              const hrs = r(2, 10);
+              qText = `كم دقيقة في ${toArabic(hrs)} ساعات؟`;
+              qAns = hrs * 60;
+            } else {
+              const mins = r(2, 5) * 60;
+              qText = `كم ساعة تعادل ${toArabic(mins)} دقيقة؟`;
+              qAns = mins / 60;
+            }
+            qType = "numeric";
+            break;
+
+          case "mass":
+            const mVal = r(1, 15);
+            qText = `كم جراماً في ${toArabic(mVal)} كجم؟`;
+            qAns = mVal * 1000;
+            qType = "numeric";
+            break;
+
+          case "volume":
+            const vL = r(2, 6),
+              vW = r(2, 6),
+              vH = r(2, 6);
+            qText = `حوض سمك أبعاده ${toArabic(vL)}سم، ${toArabic(
+              vW
+            )}سم، ${toArabic(vH)}سم. ما حجمه؟`;
+            qAns = vL * vW * vH;
+            qType = "numeric";
+            break;
+
+          case "capacity":
+            const cL = r(1, 8);
+            qText = `إبريق سعته ${toArabic(cL)} لترات. كم ملليلتر يسع؟`;
+            qAns = cL * 1000;
+            qType = "numeric";
+            break;
+
+          case "area":
+            const aType = Math.random() > 0.5 ? "sq" : "rect";
+            if (aType === "sq") {
+              const s = r(2, 12);
+              qText = `مربع طول ضلعه ${toArabic(s)} سم. احسبي مساحته (سم²).`;
+              qAns = s * s;
+            } else {
+              const l = r(3, 12),
+                w = r(2, 10);
+              qText = `مستطيل طوله ${toArabic(l)} سم وعرضه ${toArabic(
+                w
+              )} سم. احسبي مساحته.`;
+              qAns = l * w;
+            }
+            qType = "numeric";
+            break;
+
+          // ================== الهندسة ==================
+          case "shapes":
+            const shapes = [
+              { n: "مثلث", s: 3 },
+              { n: "شكل رباعي", s: 4 },
+              { n: "خماسي", s: 5 },
+              { n: "سداسي", s: 6 },
+              { n: "ثماني", s: 8 },
+            ];
+            const sh = choose(shapes);
+            qText = `شكل هندسي له ${toArabic(sh.s)} أضلاع. ما هو؟`;
+            qAns = sh.n;
+            qType = "mcq";
+            qChoices = shuffle(shapes.map((x) => x.n)).slice(0, 4); // خذ 4 خيارات عشوائية
+            // تأكد أن الإجابة الصحيحة موجودة
+            if (!qChoices.includes(qAns)) qChoices[0] = qAns;
+            shuffle(qChoices);
+            break;
+
+          case "angles":
+            const angData = [
+              { deg: 90, name: "قائمة" },
+              { deg: r(10, 80), name: "حادة" },
+              { deg: r(100, 170), name: "منفرجة" },
+              { deg: 180, name: "مستقيمة" },
+            ];
+            const ang = choose(angData);
+            qSvg = renderAngleSVG(ang.deg, ang.name);
+            qText = `الزاوية التي قياسها ${toArabic(ang.deg)}° تُعتبر زاوية:`;
+            qAns = ang.name;
+            qType = "mcq";
+            qChoices = shuffle(["حادة", "قائمة", "منفرجة", "مستقيمة"]);
+            break;
+
+          case "symmetry":
+            const syms = [
+              { obj: "المربع", ans: "4" },
+              { obj: "المستطيل", ans: "2" },
+              { obj: "شبه المنحرف (غير المتطابق)", ans: "0" },
+              { obj: "المعين", ans: "2" },
+            ];
+            const sItem = choose(syms);
+            qText = `ما عدد محاور التماثل لـ ${sItem.obj}؟`;
+            qAns = sItem.ans;
+            qType = "mcq";
+            qChoices = shuffle(["0", "1", "2", "3", "4"]);
+            break;
+
+          // ================== الجبر ==================
+          case "one-step":
+            const x = r(2, 15);
+            const add = r(1, 20);
+            const res = x + add;
+            // تنويع الرموز: س، ص، ن
+            const sym = choose(["س", "ص", "ن", "ك"]);
+            qText = `حلي المعادلة: ${sym} + ${toArabic(add)} = ${toArabic(
+              res
+            )}`;
+            qAns = x;
+            qType = "numeric";
+            break;
+
+          case "patterns":
+            const start = r(1, 20);
+            const inc = r(2, 10);
+            const pArr = [
+              start,
+              start + inc,
+              start + inc * 2,
+              "...",
+              start + inc * 4,
+            ];
+            qText = `أكملي النمط: ${pArr
+              .map((i) => (typeof i === "number" ? toArabic(i) : i))
+              .join(" ، ")}`;
+            qAns = start + inc * 3;
+            qType = "numeric";
+            qHint = `قاعدة النمط هي إضافة ${toArabic(inc)} في كل مرة.`;
+            break;
+
+          // ================== الإحصاء ==================
+          case "average":
+            // إنشاء 3 أرقام مجموعها يقبل القسمة على 3 ليكون الناتج صحيحاً
+            let n1a = r(2, 20);
+            let n2a = r(2, 20);
+            // الرقم الثالث يكمل المجموع ليقبل القسمة على 3
+            let sumTemp = n1a + n2a;
+            let remainder = sumTemp % 3;
+            let needed = (3 - remainder) % 3;
+            let n3a = needed + r(1, 5) * 3; // نضمن أن الرقم الثالث يحقق الشرط
+
+            qText = `المتوسط الحسابي للأعداد: ${toArabic(n1a)}، ${toArabic(
+              n2a
+            )}، ${toArabic(n3a)}`;
+            qAns = (n1a + n2a + n3a) / 3;
+            qType = "numeric";
+            break;
+
+          case "median":
+            let mList = [r(1, 30), r(1, 30), r(1, 30), r(1, 30), r(1, 30)];
+            qText = `أوجدي الوسيط للقيم: ${mList.map(toArabic).join(" ، ")}`;
+            mList.sort((a, b) => a - b);
+            qAns = mList[2]; // العنصر الثالث بعد الترتيب
+            qType = "numeric";
+            qHint = "رتبيهم من الأصغر للأكبر واختاري الذي في الوسط.";
+            break;
+
+          case "range":
+            let rList = [r(10, 99), r(10, 99), r(10, 99), r(10, 99)];
+            qText = `أوجدي المدى للأعداد: ${rList.map(toArabic).join(" ، ")}`;
+            qAns = Math.max(...rList) - Math.min(...rList);
+            qType = "numeric";
+            break;
+
+          case "mode":
+            const common = r(1, 9);
+            let moList = [common, common, r(10, 20), r(21, 30), r(31, 40)];
+            shuffle(moList);
+            qText = `المنوال للقيم التالية (${moList
+              .map(toArabic)
+              .join(" ، ")}) هو:`;
+            qAns = common;
+            qType = "numeric";
+            break;
+
+          case "bar-graph":
+            const names = ["فهد", "سعيد", "نورا", "منى", "علي"];
+            shuffle(names);
+            const subNames = names.slice(0, 4);
+            const barData = subNames.map((n) => ({ name: n, value: r(5, 50) }));
+            qSvg = renderBarGraphSVG(barData, "مبيعات الكتب", "عدد الكتب");
+            const bTarg = choose(barData);
+            qText = `كم كتاباً باعه ${bTarg.name}؟`;
+            qAns = bTarg.value;
+            qType = "numeric";
+            break;
+
+          case "pie-chart":
+            const pieD = [
+              { name: "تفاح", value: r(20, 50) },
+              { name: "موز", value: r(10, 40) },
+              { name: "برتقال", value: r(10, 30) },
+            ];
+            qSvg = renderPieChartSVG(pieD, "الفاكهة المفضلة");
+            // السؤال عن الفاكهة الأقل تفضيلاً
+            const minP = pieD.reduce((p, c) => (p.value < c.value ? p : c));
+            qText = `ما هي الفاكهة الأقل تفضيلاً حسب الرسم؟`;
+            qAns = minP.name;
+            qType = "mcq";
+            qChoices = pieD.map((d) => d.name);
+            break;
+
+          case "line-graph":
+            const lDays = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء"];
+            const lVals = lDays.map((d) => ({ label: d, value: r(15, 45) }));
+            qSvg = renderLineGraphSVG(lVals, "درجات الحرارة العظمى", "الدرجة");
+            const lTarg = choose(lVals);
+            qText = `ما درجة الحرارة يوم ${lTarg.label}؟`;
+            qAns = lTarg.value;
+            qType = "numeric";
+            break;
+
+          case "scatter":
+            const sVals = [1, 2, 3, 4, 5];
+            const sCounts = sVals.map(() => r(0, 6));
+            if (Math.max(...sCounts) === 0) sCounts[2] = 4;
+            const sData = sVals.map((v, i) => ({
+              value: v,
+              count: sCounts[i],
+            }));
+            qSvg = renderDotPlotSVG(sData, "عدد الإخوة لدى الطلاب");
+
+            if (Math.random() > 0.5) {
+              // سؤال مباشر
+              const idx = r(0, 4);
+              qText = `كم طالباً لديهم ${toArabic(sVals[idx])} إخوة؟`;
+              qAns = sCounts[idx];
+            } else {
+              // سؤال عن الأكثر تكراراً
+              const maxC = Math.max(...sCounts);
+              const valMax = sVals[sCounts.indexOf(maxC)];
+              qText = `ما هو عدد الإخوة الأكثر شيوعاً بين الطلاب؟ (أطول عمود من X)`;
+              qAns = valMax;
+            }
+            qType = "numeric";
+            break;
+
+          default:
+            qText = "جاري بناء الأسئلة...";
+            qAns = "0";
+        }
+
+        // ضمان تحويل الإجابة لنص للمقارنة
+        return {
+          question: qText,
+          svg: qSvg,
+          type: qType,
+          answer: qAns.toString(),
+          hint: qHint,
+          choices: qChoices,
+        };
+      }
+
+      // حالة المنصة
+      let currentDomainId = "numbers";
+      let currentSkillId = "compare-nums";
+      let stats = { total: 0, correct: 0 };
+
+      function setDomain(id) {
+        currentDomainId = id;
+        document.querySelectorAll("[data-domain-btn]").forEach((b) => {
+          if (b.dataset.domainBtn === id) b.classList.add("tab-active");
+          else b.classList.remove("tab-active");
+        });
+        renderSkills();
+        resetStats();
+        loadQuestion();
+      }
+      function setSkill(id) {
+        currentSkillId = id;
+        document.querySelectorAll("[data-skill-btn]").forEach((b) => {
+          if (b.dataset.skillBtn === id)
+            b.classList.add("bg-emerald-600", "text-emerald-50");
+          else b.classList.remove("bg-emerald-600", "text-emerald-50");
+        });
+        resetStats();
+        loadQuestion();
+      }
+      function resetStats() {
+        stats.total = 0;
+        stats.correct = 0;
+        updateStatsDisplay();
+        clearFeedback();
+      }
+      function updateStatsDisplay() {
+        document.getElementById("stat-total").textContent = toArabicDigits(
+          stats.total
+        );
+        document.getElementById("stat-correct").textContent = toArabicDigits(
+          stats.correct
+        );
+        const p =
+          stats.total === 0
+            ? 0
+            : Math.round((stats.correct / stats.total) * 100);
+        document.getElementById("stat-percent").textContent =
+          toArabicDigits(p) + "٪";
+      }
+      function loadQuestion() {
+        const q = generateQuestion(currentSkillId);
+        const qEl = document.getElementById("question-text");
+        const hintEl = document.getElementById("hint-text");
+        const mcqEl = document.getElementById("mcq-container");
+        const inputBox = document.getElementById("input-container");
+        const ansInput = document.getElementById("answer-input");
+        ansInput.value = "";
+        clearFeedback();
+        if (q.svg) {
+          qEl.innerHTML =
+            q.svg + `<div class="mt-2">${toArabicDigits(q.question)}</div>`;
+        } else {
+          qEl.textContent = toArabicDigits(q.question);
+        }
+        if (q.hint && q.hint.trim() !== "") {
+          hintEl.textContent = q.hint;
+          hintEl.classList.remove("hidden");
+        } else hintEl.classList.add("hidden");
+        if (q.type === "mcq" && q.choices) {
+          mcqEl.innerHTML = "";
+          q.choices.forEach((ch) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = ch;
+            b.className =
+              "px-3 py-1.5 rounded-full border border-slate-500/40 text-xs md:text-sm hover:bg-emerald-600 hover:text-emerald-50 transition-colors";
+            b.addEventListener("click", () => {
+              ansInput.value = ch;
+            });
+            mcqEl.appendChild(b);
+          });
+          mcqEl.classList.remove("hidden");
+          inputBox.classList.remove("hidden");
+        } else {
+          mcqEl.classList.add("hidden");
+          inputBox.classList.remove("hidden");
+        }
+        document.getElementById(
+          "current-correct-answer"
+        ).dataset.correctAnswer = q.answer;
+      }
+      function clearFeedback() {
+        document.getElementById("feedback-correct").classList.add("hidden");
+        document.getElementById("feedback-wrong").classList.add("hidden");
+      }
+      function showFeedback(ok, ans) {
+        const g = document.getElementById("feedback-correct");
+        const b = document.getElementById("feedback-wrong");
+        const gT = document.getElementById("feedback-correct-text");
+        const bT = document.getElementById("feedback-wrong-text");
+        if (ok) {
+          gT.textContent = "إجابة صحيحة، أحسنتِ 🎉";
+          g.classList.remove("hidden");
+          b.classList.add("hidden");
+        } else {
+          bT.textContent =
+            "ليست صحيحة، الإجابة الصحيحة هي: " + toArabicDigits(ans);
+          b.classList.remove("hidden");
+          g.classList.add("hidden");
+        }
+      }
+      function submitAnswer(e) {
+        if (e) e.preventDefault();
+        const ansInput = document.getElementById("answer-input");
+        const raw = ansInput.value.trim();
+        const correct = document.getElementById("current-correct-answer")
+          .dataset.correctAnswer;
+        if (!raw || typeof correct === "undefined" || correct === "null")
+          return;
+        stats.total++;
+        let ok = false;
+        if (isNaN(correct)) ok = raw === correct;
+        else ok = Number(raw) === Number(correct);
+        if (ok) stats.correct++;
+        updateStatsDisplay();
+        showFeedback(ok, correct);
+        setTimeout(loadQuestion, 1500);
+      }
+      function renderSkills() {
+        const dom = domains.find((d) => d.id === currentDomainId) || domains[0];
+        const list = document.getElementById("skills-list");
+        const title = document.getElementById("domain-title");
+        title.textContent = dom.name;
+        list.innerHTML = "";
+        dom.skills.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.dataset.skillBtn = s.id;
+          b.className =
+            "w-full text-right px-3 py-2 rounded-xl border border-slate-600/40 mb-2 hover:bg-emerald-600 hover:text-emerald-50 transition-colors";
+          b.innerHTML = `<div class="text-sm font-semibold">${s.name}</div><div class="text-xs opacity-80 mt-0.5">${s.desc}</div>`;
+          b.addEventListener("click", () => setSkill(s.id));
+          list.appendChild(b);
+          if (i === 0) currentSkillId = s.id;
+        });
+      }
+
+      // تهيئة
+      window.addEventListener("DOMContentLoaded", () => {
+        const tabs = document.getElementById("domains-tabs");
+        domains.forEach((d, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.dataset.domainBtn = d.id;
+          b.className =
+            "px-3 py-1.5 rounded-full text-xs md:text-sm border border-emerald-500/50 text-emerald-50/80 hover:bg-emerald-700 transition-colors";
+          b.textContent = d.name;
+          b.addEventListener("click", () => setDomain(d.id));
+          tabs.appendChild(b);
+          if (i === 0) currentDomainId = d.id;
+        });
+        setDomain(currentDomainId);
+        document
+          .getElementById("answer-form")
+          .addEventListener("submit", submitAnswer);
+        document
+          .getElementById("submit-answer-btn")
+          .addEventListener("click", submitAnswer);
+        // ابحثي عن هذا الجزء في نهاية السكربت واستبدليه بهذا الكود
+        const enterBtn = document.getElementById("enter-btn");
+        if (enterBtn) {
+          enterBtn.addEventListener("click", () => {
+            // 1. إخفاء الترحيب وإظهار التطبيق
+            document.getElementById("welcome-section").classList.add("hidden");
+            document.getElementById("main-app").classList.remove("hidden");
+
+            // 2. 🔴 سطر النسخ السحري: يأخذ المصدر من الشعار الأول ويضعه في الثاني
+            const sourceSrc = document.getElementById("source-logo").src;
+            document.getElementById("target-logo").src = sourceSrc;
+
+            // 3. تحميل السؤال الأول
+            loadQuestion();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
